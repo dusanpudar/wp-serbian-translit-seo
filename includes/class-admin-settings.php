@@ -132,6 +132,14 @@ class Admin_Settings {
 			array(),
 			WP_SR_TRANSLIT_VERSION
 		);
+
+		wp_enqueue_script(
+			'wp-sr-translit-admin',
+			WP_SR_TRANSLIT_URL . 'assets/js/admin.js',
+			array(),
+			WP_SR_TRANSLIT_VERSION,
+			true
+		);
 	}
 
 	/**
@@ -208,12 +216,24 @@ class Admin_Settings {
 		$settings = self::get_settings();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$bulk_updated = isset( $_GET['bulk_updated'] ) ? absint( $_GET['bulk_updated'] ) : null;
+		$logo_url = WP_SR_TRANSLIT_URL . 'assets/img/logo.jpg';
 		?>
 		<div class="wrap wp-sr-admin">
-			<h1><?php esc_html_e( 'Serbian Translit & SEO', 'wp-serbian-translit-seo' ); ?></h1>
-			<p class="wp-sr-subtitle">
-				<?php esc_html_e( 'Automatic Serbian Cyrillic <-> Latin script switching and clean ASCII SEO URL slugs.', 'wp-serbian-translit-seo' ); ?>
-			</p>
+			<header class="wp-sr-hero">
+				<div class="wp-sr-hero__brand">
+					<img class="wp-sr-hero__logo" src="<?php echo esc_url( $logo_url ); ?>" width="60" height="60" alt="WP Serbian Translit &amp; SEO logo">
+					<div>
+						<h1><?php esc_html_e( 'WP Serbian Translit & SEO', 'wp-serbian-translit-seo' ); ?></h1>
+						<p class="wp-sr-subtitle">
+							<?php esc_html_e( 'Serbian Cyrillic <-> Latin script switching and clean ASCII SEO URL slugs.', 'wp-serbian-translit-seo' ); ?>
+						</p>
+					</div>
+				</div>
+				<div class="wp-sr-hero__meta">
+					<span class="wp-sr-pill wp-sr-pill--lime">v<?php echo esc_html( WP_SR_TRANSLIT_VERSION ); ?></span>
+					<span class="wp-sr-pill"><?php echo ! empty( $settings['enable_seo_slugs'] ) ? esc_html__( 'SEO Slugs: On', 'wp-serbian-translit-seo' ) : esc_html__( 'SEO Slugs: Off', 'wp-serbian-translit-seo' ); ?></span>
+				</div>
+			</header>
 
 			<?php if ( null !== $bulk_updated ) : ?>
 				<div class="notice notice-success is-dismissible">
@@ -232,75 +252,98 @@ class Admin_Settings {
 			<div class="wp-sr-grid">
 				<form method="post" action="options.php" class="wp-sr-card">
 					<?php settings_fields( 'wp_sr_translit_group' ); ?>
-					<h2><?php esc_html_e( 'Plugin Settings', 'wp-serbian-translit-seo' ); ?></h2>
+					<h2><?php esc_html_e( 'Transliteration & SEO Settings', 'wp-serbian-translit-seo' ); ?></h2>
+					<p class="wp-sr-card-desc"><?php esc_html_e( 'Control URL slug generation and how visitors switch scripts on your site.', 'wp-serbian-translit-seo' ); ?></p>
 
-					<table class="form-table" role="presentation">
-						<tr>
-							<th scope="row"><?php esc_html_e( 'SEO URL Slugs', 'wp-serbian-translit-seo' ); ?></th>
-							<td>
-								<label>
-									<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[enable_seo_slugs]" value="1" <?php checked( 1, (int) $settings['enable_seo_slugs'] ); ?>>
-									<?php esc_html_e( 'Automatically transliterate post, page, taxonomy, and media slugs', 'wp-serbian-translit-seo' ); ?>
-								</label>
-							</td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Đ / đ Transliteration', 'wp-serbian-translit-seo' ); ?></th>
-							<td>
-								<label>
-									<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[dj_as_dj]" value="1" <?php checked( 1, (int) $settings['dj_as_dj'] ); ?>>
-									<?php esc_html_e( 'Convert đ -> dj in SEO slugs (recommended for Serbian)', 'wp-serbian-translit-seo' ); ?>
-								</label>
-							</td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Frontend Script Switcher', 'wp-serbian-translit-seo' ); ?></th>
-							<td>
-								<label>
-									<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[enable_frontend_toggle]" value="1" <?php checked( 1, (int) $settings['enable_frontend_toggle'] ); ?>>
-									<?php esc_html_e( 'Enable Cyrillic <-> Latin switching on the frontend', 'wp-serbian-translit-seo' ); ?>
-								</label>
-							</td>
-						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Floating Toggle Pill', 'wp-serbian-translit-seo' ); ?></th>
-							<td>
-								<label>
-									<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[show_floating_toggle]" value="1" <?php checked( 1, (int) $settings['show_floating_toggle'] ); ?>>
-									<?php esc_html_e( 'Display floating Lat / Ћир switcher in the bottom-right corner', 'wp-serbian-translit-seo' ); ?>
-								</label>
-							</td>
-						</tr>
-						<tr>
-							<th scope="row"><label for="wp_sr_default_script"><?php esc_html_e( 'Default Visitor Script', 'wp-serbian-translit-seo' ); ?></label></th>
-							<td>
-								<select id="wp_sr_default_script" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[default_script]">
-									<option value="lat" <?php selected( 'lat', $settings['default_script'] ); ?>><?php esc_html_e( 'Latin (Latinica)', 'wp-serbian-translit-seo' ); ?></option>
-									<option value="cir" <?php selected( 'cir', $settings['default_script'] ); ?>><?php esc_html_e( 'Cyrillic (Ћирилица)', 'wp-serbian-translit-seo' ); ?></option>
-								</select>
-							</td>
-						</tr>
-					</table>
+					<div class="wp-sr-row">
+						<div class="wp-sr-row__info">
+							<strong><?php esc_html_e( 'Automatic SEO URL Slugs', 'wp-serbian-translit-seo' ); ?></strong>
+							<span><?php esc_html_e( 'Transliterate post, page, taxonomy, and uploaded media filenames to clean ASCII.', 'wp-serbian-translit-seo' ); ?></span>
+						</div>
+						<label class="wp-sr-switch">
+							<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[enable_seo_slugs]" value="1" <?php checked( 1, (int) $settings['enable_seo_slugs'] ); ?>>
+							<span class="wp-sr-switch__track"></span>
+						</label>
+					</div>
 
-					<?php submit_button( __( 'Save Settings', 'wp-serbian-translit-seo' ) ); ?>
+					<div class="wp-sr-row">
+						<div class="wp-sr-row__info">
+							<strong><?php esc_html_e( 'Convert đ to dj', 'wp-serbian-translit-seo' ); ?></strong>
+							<span><?php esc_html_e( 'Use Serbian standard "dj" in URLs (e.g. Đorđe -> djordje) instead of "d".', 'wp-serbian-translit-seo' ); ?></span>
+						</div>
+						<label class="wp-sr-switch">
+							<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[dj_as_dj]" value="1" <?php checked( 1, (int) $settings['dj_as_dj'] ); ?>>
+							<span class="wp-sr-switch__track"></span>
+						</label>
+					</div>
+
+					<div class="wp-sr-row">
+						<div class="wp-sr-row__info">
+							<strong><?php esc_html_e( 'Frontend Script Switcher', 'wp-serbian-translit-seo' ); ?></strong>
+							<span><?php esc_html_e( 'Enable Cyrillic <-> Latin content switching for visitors (preserves code & HTML).', 'wp-serbian-translit-seo' ); ?></span>
+						</div>
+						<label class="wp-sr-switch">
+							<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[enable_frontend_toggle]" value="1" <?php checked( 1, (int) $settings['enable_frontend_toggle'] ); ?>>
+							<span class="wp-sr-switch__track"></span>
+						</label>
+					</div>
+
+					<div class="wp-sr-row">
+						<div class="wp-sr-row__info">
+							<strong><?php esc_html_e( 'Floating Lat / Ћир Pill', 'wp-serbian-translit-seo' ); ?></strong>
+							<span><?php esc_html_e( 'Show a sleek floating switcher pill in the bottom-right corner of the site.', 'wp-serbian-translit-seo' ); ?></span>
+						</div>
+						<label class="wp-sr-switch">
+							<input type="checkbox" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[show_floating_toggle]" value="1" <?php checked( 1, (int) $settings['show_floating_toggle'] ); ?>>
+							<span class="wp-sr-switch__track"></span>
+						</label>
+					</div>
+
+					<div class="wp-sr-row">
+						<div class="wp-sr-row__info">
+							<strong><label for="wp_sr_default_script"><?php esc_html_e( 'Default Visitor Script', 'wp-serbian-translit-seo' ); ?></label></strong>
+							<span><?php esc_html_e( 'Initial script shown before a visitor chooses their preference.', 'wp-serbian-translit-seo' ); ?></span>
+						</div>
+						<select id="wp_sr_default_script" class="wp-sr-select" name="<?php echo esc_attr( self::OPTION_NAME ); ?>[default_script]">
+							<option value="lat" <?php selected( 'lat', $settings['default_script'] ); ?>><?php esc_html_e( 'Latin (Latinica)', 'wp-serbian-translit-seo' ); ?></option>
+							<option value="cir" <?php selected( 'cir', $settings['default_script'] ); ?>><?php esc_html_e( 'Cyrillic (Ћирилица)', 'wp-serbian-translit-seo' ); ?></option>
+						</select>
+					</div>
+
+					<div class="wp-sr-actions">
+						<button type="submit" class="wp-sr-btn wp-sr-btn--primary"><?php esc_html_e( 'Save Settings', 'wp-serbian-translit-seo' ); ?></button>
+					</div>
 				</form>
 
-				<div class="wp-sr-card">
-					<h2><?php esc_html_e( 'Bulk SEO Slug Tool', 'wp-serbian-translit-seo' ); ?></h2>
-					<p>
-						<?php esc_html_e( 'Regenerate URL slugs for all existing posts and pages using the current transliteration rules.', 'wp-serbian-translit-seo' ); ?>
-					</p>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-						<input type="hidden" name="action" value="wp_sr_bulk_slugs">
-						<?php wp_nonce_field( 'wp_sr_bulk_slugs_action', 'wp_sr_bulk_nonce' ); ?>
-						<?php submit_button( __( 'Regenerate All Slugs', 'wp-serbian-translit-seo' ), 'secondary', 'submit', false ); ?>
-					</form>
+				<div class="wp-sr-stack">
+					<div class="wp-sr-card">
+						<h2><?php esc_html_e( 'Live Slug & Script Preview', 'wp-serbian-translit-seo' ); ?></h2>
+						<p class="wp-sr-card-desc"><?php esc_html_e( 'Test how a title converts before publishing.', 'wp-serbian-translit-seo' ); ?></p>
+						<input type="text" id="wpSrPreviewInput" class="wp-sr-input" value="Ђорђе и Љубица у Чачку" aria-label="<?php esc_attr_e( 'Test title', 'wp-serbian-translit-seo' ); ?>">
+						<div class="wp-sr-preview-box">
+							<div class="wp-sr-preview-item"><span>SEO Slug</span><code id="wpSrPreviewSlug">/djordje-i-ljubica-u-cacku</code></div>
+							<div class="wp-sr-preview-item"><span>Latin</span><code id="wpSrPreviewLat">Đorđe i Ljubica u Čačku</code></div>
+							<div class="wp-sr-preview-item"><span>Ћирилица</span><code id="wpSrPreviewCir">Ђорђе и Љубица у Чачку</code></div>
+						</div>
+					</div>
 
-					<hr>
+					<div class="wp-sr-card">
+						<h2><?php esc_html_e( 'Bulk SEO Slug Tool', 'wp-serbian-translit-seo' ); ?></h2>
+						<p class="wp-sr-card-desc">
+							<?php esc_html_e( 'Regenerate URL slugs for all existing posts and pages using the current transliteration rules.', 'wp-serbian-translit-seo' ); ?>
+						</p>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+							<input type="hidden" name="action" value="wp_sr_bulk_slugs">
+							<?php wp_nonce_field( 'wp_sr_bulk_slugs_action', 'wp_sr_bulk_nonce' ); ?>
+							<button type="submit" class="wp-sr-btn wp-sr-btn--secondary"><?php esc_html_e( 'Regenerate All Slugs', 'wp-serbian-translit-seo' ); ?></button>
+						</form>
+					</div>
 
-					<h3><?php esc_html_e( 'Shortcode Usage', 'wp-serbian-translit-seo' ); ?></h3>
-					<p><?php esc_html_e( 'Place the switcher anywhere in posts, pages, or block templates:', 'wp-serbian-translit-seo' ); ?></p>
-					<code>[sr_script_toggle]</code>
+					<div class="wp-sr-card">
+						<h2><?php esc_html_e( 'Shortcode Usage', 'wp-serbian-translit-seo' ); ?></h2>
+						<p class="wp-sr-card-desc"><?php esc_html_e( 'Place the switcher anywhere in posts, pages, or block templates:', 'wp-serbian-translit-seo' ); ?></p>
+						<code class="wp-sr-shortcode">[sr_script_toggle]</code>
+					</div>
 				</div>
 			</div>
 		</div>
