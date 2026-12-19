@@ -4,7 +4,7 @@ Tags: serbian, cyrillic, latin, transliteration, seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -36,6 +36,10 @@ Yes. Go to **Settings -> Serbian Translit** and click **Regenerate All Slugs**.
 1. Five-tab Settings dashboard with live PHP transliteration preview, SEO URL rules, slug scanner, and bulk tools.
 
 == Changelog ==
+
+= 1.0.1 =
+* Renamed plugin to SerbTranslit SEO and updated Tested up to WordPress 7.2.
+* Added 5-tab Settings dashboard with live PHP AJAX preview, slug scanner, JSON export/import, and hardened upload validation.
 
 = 1.0.0 =
 * Initial release with SEO slug transliteration, frontend script toggle, shortcode, and WP Admin bulk slug tool.
