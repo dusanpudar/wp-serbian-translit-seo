@@ -1,4 +1,4 @@
-=== WP Serbian Translit & SEO ===
+=== SerbTranslit SEO ===
 Contributors: dusanpudar
 Tags: serbian, cyrillic, latin, transliteration, seo
 Requires at least: 6.2
@@ -12,7 +12,7 @@ Serbian Cyrillic to Latin script switcher and automatic ASCII SEO URL slug trans
 
 == Description ==
 
-WP Serbian Translit & SEO provides two essential features for Serbian-language WordPress sites:
+SerbTranslit SEO provides two essential features for Serbian-language WordPress sites:
 
 1. **Automatic ASCII SEO Slugs:** Converts Cyrillic and Latin Serbian diacritics (`đ -> dj`, `č/ć -> c`, `ž -> z`, `š -> s`) when creating or updating posts, pages, taxonomies, and media filenames.
 2. **Frontend Cyrillic <-> Latin Switcher:** Lets visitors toggle site content between Latin and Cyrillic via the `[sr_script_toggle]` shortcode or an optional floating pill, while leaving HTML attributes, entities, `<code>`, `<pre>`, `<script>`, and `<style>` blocks untouched.

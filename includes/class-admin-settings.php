@@ -86,8 +86,8 @@ class Admin_Settings {
 	 */
 	public static function register_menu(): void {
 		add_options_page(
-			__( 'WP Serbian Translit & SEO', 'wp-serbian-translit-seo' ),
-			__( 'Serbian Translit', 'wp-serbian-translit-seo' ),
+			__( 'SerbTranslit SEO', 'wp-serbian-translit-seo' ),
+			__( 'SerbTranslit SEO', 'wp-serbian-translit-seo' ),
 			'manage_options',
 			self::MENU_SLUG,
 			array( __CLASS__, 'render_page' )
@@ -505,10 +505,10 @@ class Admin_Settings {
 		<div class="wrap wp-sr-wrap">
 			<header class="wp-sr-header">
 				<div class="wp-sr-header__brand">
-					<img class="wp-sr-header__logo" src="<?php echo esc_url( $logo_url ); ?>" width="44" height="44" alt="WP Serbian Translit &amp; SEO">
+					<img class="wp-sr-header__logo" src="<?php echo esc_url( $logo_url ); ?>" width="44" height="44" alt="SerbTranslit SEO">
 					<div>
 						<div class="wp-sr-header__title-row">
-							<span class="wp-sr-header__title"><?php esc_html_e( 'WP Serbian Translit & SEO', 'wp-serbian-translit-seo' ); ?></span>
+							<span class="wp-sr-header__title"><?php esc_html_e( 'SerbTranslit SEO', 'wp-serbian-translit-seo' ); ?></span>
 							<span class="wp-sr-version">v<?php echo esc_html( WP_SR_TRANSLIT_VERSION ); ?></span>
 						</div>
 						<p class="wp-sr-header__desc"><?php esc_html_e( 'Manage Serbian transliteration and SEO-friendly URLs.', 'wp-serbian-translit-seo' ); ?></p>
@@ -542,7 +542,7 @@ class Admin_Settings {
 				<?php endforeach; ?>
 			</nav>
 
-			<h1 class="screen-reader-text"><?php esc_html_e( 'WP Serbian Translit & SEO', 'wp-serbian-translit-seo' ); ?></h1>
+			<h1 class="screen-reader-text"><?php esc_html_e( 'SerbTranslit SEO', 'wp-serbian-translit-seo' ); ?></h1>
 
 			<?php if ( null !== $bulk_updated ) : ?>
 				<div class="notice notice-success is-dismissible"><p>
