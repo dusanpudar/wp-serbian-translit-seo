@@ -9,7 +9,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$settings = get_option( 'wp_sr_translit_settings', array() );
-if ( ! is_array( $settings ) || ! isset( $settings['delete_data_on_uninstall'] ) || ! empty( $settings['delete_data_on_uninstall'] ) ) {
+$wp_sr_translit_settings = get_option( 'wp_sr_translit_settings', array() );
+if ( ! is_array( $wp_sr_translit_settings ) || ! isset( $wp_sr_translit_settings['delete_data_on_uninstall'] ) || ! empty( $wp_sr_translit_settings['delete_data_on_uninstall'] ) ) {
 	delete_option( 'wp_sr_translit_settings' );
 }
