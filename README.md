@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src=".github/assets/logo.jpg" width="72" height="72" alt="WP Serbian Translit &amp; SEO logo">
+
 # wp-serbian-translit-seo
 
 **Serbian Cyrillic ↔ Latin script switcher and automatic ASCII SEO slug transliteration for WordPress.**
