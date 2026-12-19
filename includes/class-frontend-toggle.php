@@ -35,7 +35,7 @@ class Frontend_Toggle {
 			return;
 		}
 
-		add_filter( 'the_title', array( __CLASS__, 'filter_text' ), 20 );
+		add_filter( 'the_title', array( __CLASS__, 'filter_post_title' ), 20 );
 		add_filter( 'the_content', array( __CLASS__, 'filter_html' ), 20 );
 		add_filter( 'the_excerpt', array( __CLASS__, 'filter_html' ), 20 );
 		add_filter( 'widget_text', array( __CLASS__, 'filter_html' ), 20 );
@@ -89,20 +89,28 @@ class Frontend_Toggle {
 	}
 
 	/**
-	 * Transliterate plain text if frontend toggle is active.
+	 * Transliterate post/page titles when enabled.
 	 */
-	public static function filter_text( string $text ): string {
+	public static function filter_post_title( string $text ): string {
 		if ( ! self::is_enabled() ) {
+			return $text;
+		}
+		$settings = Admin_Settings::get_settings();
+		if ( empty( $settings['transliterate_titles'] ) ) {
 			return $text;
 		}
 		return Transliterator::convert( $text, self::get_active_script() );
 	}
 
 	/**
-	 * Transliterate HTML fragment safely.
+	 * Transliterate HTML fragment safely when content transliteration is enabled.
 	 */
 	public static function filter_html( string $html ): string {
 		if ( ! self::is_enabled() ) {
+			return $html;
+		}
+		$settings = Admin_Settings::get_settings();
+		if ( empty( $settings['transliterate_content'] ) ) {
 			return $html;
 		}
 		return Transliterator::transliterate_html( $html, self::get_active_script() );
@@ -116,6 +124,10 @@ class Frontend_Toggle {
 	 */
 	public static function filter_title_parts( array $parts ): array {
 		if ( ! self::is_enabled() ) {
+			return $parts;
+		}
+		$settings = Admin_Settings::get_settings();
+		if ( empty( $settings['transliterate_titles'] ) ) {
 			return $parts;
 		}
 		$script = self::get_active_script();

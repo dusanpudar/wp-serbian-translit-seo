@@ -45,7 +45,8 @@ class Slug_Handler {
 		}
 
 		$dj_as_dj = ! empty( $settings['dj_as_dj'] );
-		$slug     = Transliterator::to_seo_slug( wp_strip_all_tags( $source ), $dj_as_dj );
+		$sep      = ( '_' === ( $settings['slug_separator'] ?? '-' ) ) ? '_' : '-';
+		$slug     = Transliterator::to_seo_slug( wp_strip_all_tags( $source ), $dj_as_dj, $sep );
 
 		return '' !== $slug ? $slug : $title;
 	}
@@ -55,7 +56,7 @@ class Slug_Handler {
 	 */
 	public static function filter_sanitize_file_name( string $filename ): string {
 		$settings = Admin_Settings::get_settings();
-		if ( empty( $settings['enable_seo_slugs'] ) ) {
+		if ( empty( $settings['enable_seo_slugs'] ) || empty( $settings['transliterate_media'] ) ) {
 			return $filename;
 		}
 
@@ -64,7 +65,8 @@ class Slug_Handler {
 		$ext  = isset( $info['extension'] ) && '' !== $info['extension'] ? '.' . strtolower( $info['extension'] ) : '';
 
 		$dj_as_dj = ! empty( $settings['dj_as_dj'] );
-		$clean    = Transliterator::to_seo_slug( $name, $dj_as_dj );
+		$sep      = ( '_' === ( $settings['slug_separator'] ?? '-' ) ) ? '_' : '-';
+		$clean    = Transliterator::to_seo_slug( $name, $dj_as_dj, $sep );
 
 		return '' !== $clean ? $clean . $ext : $filename;
 	}
