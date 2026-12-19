@@ -1,0 +1,29 @@
+.wp-sr-admin .wp-sr-subtitle {
+  margin: 6px 0 20px;
+  color: #50575e;
+  font-size: 14px;
+}
+
+.wp-sr-admin .wp-sr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.wp-sr-admin .wp-sr-card {
+  background: #ffffff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.wp-sr-admin .wp-sr-card h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 960px) {
+  .wp-sr-admin .wp-sr-grid {
+    grid-template-columns: 1fr;
+  }
+}

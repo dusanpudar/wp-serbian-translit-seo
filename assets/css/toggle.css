@@ -1,0 +1,43 @@
+.wp-sr-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(23, 25, 28, 0.9);
+  border: 1px solid rgba(243, 244, 242, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.wp-sr-toggle.is-floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+}
+
+.wp-sr-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: #f3f4f2;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.wp-sr-toggle__btn:hover {
+  background: rgba(243, 244, 242, 0.1);
+}
+
+.wp-sr-toggle__btn.is-active {
+  background: #c5f467;
+  color: #151a08;
+}
