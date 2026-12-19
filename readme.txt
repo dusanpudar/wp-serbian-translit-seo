@@ -1,8 +1,8 @@
 === WP Serbian Translit & SEO ===
 Contributors: dusanpudar
-Tags: serbian, cyrillic, latin, transliteration, seo, slug
+Tags: serbian, cyrillic, latin, transliteration, seo
 Requires at least: 6.2
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 1.0.0
 License: MIT
@@ -30,6 +30,10 @@ No. The HTML-aware transliterator skips tags, attributes, HTML entities, and pro
 
 = Can I clean up slugs on existing posts? =
 Yes. Go to **Settings -> Serbian Translit** and click **Regenerate All Slugs**.
+
+== Screenshots ==
+
+1. Five-tab Settings dashboard with live PHP transliteration preview, SEO URL rules, slug scanner, and bulk tools.
 
 == Changelog ==
 
