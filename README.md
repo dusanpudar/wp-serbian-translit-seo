@@ -11,7 +11,7 @@
 ![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-F3F4F2?labelColor=17191C)
 ![License: MIT](https://img.shields.io/badge/license-MIT-C5F467?labelColor=17191C)
 
-[Portfolio](https://pudar.me) · [Report Bug](https://github.com/dusanpudar/wp-serbian-translit-seo/issues)
+[Download ZIP (Latest Release)](https://github.com/dusanpudar/wp-serbian-translit-seo/releases/latest) · [Portfolio](https://pudar.me) · [Report Bug](https://github.com/dusanpudar/wp-serbian-translit-seo/issues)
 
 </div>
 
@@ -61,6 +61,13 @@ It avoids heavy DOM parsing dependencies by running a single-pass, tag-aware PHP
 - PHP `8.1+`
 
 ### Installation
+
+#### Option A: Upload ZIP in WordPress Admin (Recommended)
+
+1. Download `wp-serbian-translit-seo.zip` from the [Latest Release](https://github.com/dusanpudar/wp-serbian-translit-seo/releases/latest).
+2. In WordPress Admin, go to **Plugins → Add New → Upload Plugin**, select the `.zip`, and click **Install Now → Activate**.
+
+#### Option B: Git Clone
 
 1. Clone or copy this repository into your WordPress plugins directory:
 

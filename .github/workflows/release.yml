@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Run unit tests
+        run: php tests/run-tests.php
+
+      - name: Package WordPress plugin zip
+        run: |
+          mkdir -p build/wp-serbian-translit-seo
+          cp wp-serbian-translit-seo.php uninstall.php readme.txt LICENSE README.md build/wp-serbian-translit-seo/
+          cp -r includes assets build/wp-serbian-translit-seo/
+          cd build
+          zip -r ../wp-serbian-translit-seo.zip wp-serbian-translit-seo
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: wp-serbian-translit-seo.zip
+          generate_release_notes: true
