@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       WP Serbian Translit & SEO
+ * Plugin Name:       SerbTranslit SEO
  * Plugin URI:        https://github.com/dusanpudar/wp-serbian-translit-seo
  * Description:       Serbian Cyrillic <-> Latin frontend switcher and automatic ASCII SEO slug transliteration (đ -> dj).
  * Version:           1.0.0
