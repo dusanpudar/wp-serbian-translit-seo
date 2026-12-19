@@ -173,14 +173,16 @@ class Transliterator {
 	/**
 	 * Transliterate Serbian Cyrillic or Latin text into an ASCII-safe SEO URL slug.
 	 *
-	 * @param string $text     Raw title or slug.
-	 * @param bool   $dj_as_dj Whether to transliterate đ/Đ as "dj" (true) or "d" (false).
+	 * @param string $text      Raw title or slug.
+	 * @param bool   $dj_as_dj  Whether to transliterate đ/Đ as "dj" (true) or "d" (false).
+	 * @param string $separator Word separator ('-' or '_').
 	 */
-	public static function to_seo_slug( string $text, bool $dj_as_dj = true ): string {
+	public static function to_seo_slug( string $text, bool $dj_as_dj = true, string $separator = '-' ): string {
 		if ( '' === $text ) {
 			return '';
 		}
 
+		$sep   = '_' === $separator ? '_' : '-';
 		$latin = self::cyrillic_to_latin( $text );
 
 		$ascii_map = array(
@@ -198,9 +200,9 @@ class Transliterator {
 
 		$ascii = strtr( $latin, $ascii_map );
 		$ascii = function_exists( 'mb_strtolower' ) ? mb_strtolower( $ascii, 'UTF-8' ) : strtolower( $ascii );
-		$ascii = (string) preg_replace( '/[^a-z0-9]+/', '-', $ascii );
+		$ascii = (string) preg_replace( '/[^a-z0-9]+/', $sep, $ascii );
 
-		return trim( $ascii, '-' );
+		return trim( $ascii, $sep );
 	}
 
 	/**

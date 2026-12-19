@@ -1,50 +1,249 @@
 (() => {
   "use strict";
-  const input = document.getElementById("wpSrPreviewInput");
-  const slugOut = document.getElementById("wpSrPreviewSlug");
-  const latOut = document.getElementById("wpSrPreviewLat");
-  const cirOut = document.getElementById("wpSrPreviewCir");
-  const djToggle = document.querySelector('input[name="wp_sr_translit_settings[dj_as_dj]"]');
+  const cfg = window.wpSrAdminConfig || {};
 
-  if (!input || !slugOut || !latOut || !cirOut) return;
+  // 1. Live PHP AJAX Transliteration Preview
+  const previewInput = document.getElementById("wpSrPreviewInput");
+  const previewBtn = document.getElementById("wpSrPreviewBtn");
+  const outLat = document.getElementById("wpSrPreviewLat");
+  const outCir = document.getElementById("wpSrPreviewCir");
+  const outSlug = document.getElementById("wpSrPreviewSlug");
 
-  const cyrToLat = {
-    А:"A",Б:"B",В:"V",Г:"G",Д:"D",Ђ:"Đ",Е:"E",Ж:"Ž",З:"Z",И:"I",Ј:"J",К:"K",Л:"L",Љ:"Lj",М:"M",Н:"N",Њ:"Nj",О:"O",П:"P",Р:"R",С:"S",Т:"T",Ћ:"Ć",У:"U",Ф:"F",Х:"H",Ц:"C",Ч:"Č",Џ:"Dž",Ш:"Š",
-    а:"a",б:"b",в:"v",г:"g",д:"d",ђ:"đ",е:"e",ж:"ž",з:"z",и:"i",ј:"j",к:"k",л:"l",љ:"lj",м:"m",н:"n",њ:"nj",о:"o",п:"p",р:"r",с:"s",т:"t",ћ:"ć",у:"u",ф:"f",х:"h",ц:"c",ч:"č",џ:"dž",ш:"š"
+  if (previewInput && outLat && outCir && outSlug && cfg.ajaxUrl) {
+    let timer = 0;
+    const runPreview = async () => {
+      if (previewBtn) previewBtn.disabled = true;
+      try {
+        const body = new URLSearchParams({
+          action: "wp_sr_preview",
+          nonce: cfg.previewNonce || "",
+          text: previewInput.value || "",
+        });
+        const res = await fetch(cfg.ajaxUrl, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+          body: body.toString(),
+        });
+        const json = await res.json();
+        if (json && json.success && json.data) {
+          outLat.textContent = json.data.latin || "—";
+          outCir.textContent = json.data.cyrillic || "—";
+          outSlug.textContent = json.data.slug ? "/" + json.data.slug : "/";
+        }
+      } catch (e) {
+        /* keep current output on transient network error */
+      } finally {
+        if (previewBtn) previewBtn.disabled = false;
+      }
+    };
+
+    previewInput.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(runPreview, 180);
+    });
+    if (previewBtn) previewBtn.addEventListener("click", runPreview);
+  }
+
+  // 2. Tools: Check Existing Slugs via AJAX
+  const checkBtn = document.getElementById("wpSrCheckSlugsBtn");
+  const checkOut = document.getElementById("wpSrCheckSlugsResult");
+
+  if (checkBtn && checkOut && cfg.ajaxUrl) {
+    checkBtn.addEventListener("click", async () => {
+      checkBtn.disabled = true;
+      const origLabel = checkBtn.textContent;
+      checkBtn.textContent = cfg.checkingLabel || "Checking...";
+      try {
+        const body = new URLSearchParams({
+          action: "wp_sr_check_slugs",
+          nonce: cfg.checkNonce || "",
+        });
+        const res = await fetch(cfg.ajaxUrl, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+          body: body.toString(),
+        });
+        const json = await res.json();
+        checkOut.replaceChildren();
+        if (!json || !json.success || !json.data) {
+          const err = document.createElement("div");
+          err.className = "notice notice-error";
+          const p = document.createElement("p");
+          p.textContent = cfg.checkErrorLabel || "Could not check slugs.";
+          err.appendChild(p);
+          checkOut.appendChild(err);
+          return;
+        }
+
+        const rows = json.data.items || [];
+        if (!rows.length) {
+          const empty = document.createElement("div");
+          empty.className = "wp-sr-empty";
+          empty.textContent = cfg.allCleanLabel || "All post and page slugs already match the current SEO rules.";
+          checkOut.appendChild(empty);
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "wp-sr-table";
+        const thead = document.createElement("thead");
+        const hrow = document.createElement("tr");
+        [cfg.colTitle || "Title", cfg.colCurrent || "Current Slug", cfg.colSuggested || "Suggested Slug"].forEach((t) => {
+          const th = document.createElement("th");
+          th.textContent = t;
+          hrow.appendChild(th);
+        });
+        thead.appendChild(hrow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        rows.forEach((item) => {
+          const tr = document.createElement("tr");
+          const tdTitle = document.createElement("td");
+          tdTitle.textContent = item.title;
+          const tdCur = document.createElement("td");
+          const codeCur = document.createElement("code");
+          codeCur.textContent = "/" + item.current;
+          tdCur.appendChild(codeCur);
+          const tdSug = document.createElement("td");
+          const codeSug = document.createElement("code");
+          codeSug.textContent = "/" + item.suggested;
+          tdSug.appendChild(codeSug);
+          tr.append(tdTitle, tdCur, tdSug);
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        checkOut.appendChild(table);
+      } catch (e) {
+        /* ignore */
+      } finally {
+        checkBtn.disabled = false;
+        checkBtn.textContent = origLabel;
+      }
+    });
+  }
+
+  // 3. Accessible Confirmation Modal for destructive actions (Bulk Slug & Reset)
+  const modal = document.getElementById("wpSrConfirmModal");
+  const modalTitle = document.getElementById("wpSrModalTitle");
+  const modalDesc = document.getElementById("wpSrModalDesc");
+  const modalConfirm = document.getElementById("wpSrModalConfirm");
+  const modalCancel = document.getElementById("wpSrModalCancel");
+  let pendingForm = null;
+  let lastTrigger = null;
+
+  if (modal && modalTitle && modalDesc && modalConfirm && modalCancel) {
+    const closeModal = () => {
+      modal.hidden = true;
+      pendingForm = null;
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+    };
+
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-wp-sr-confirm]");
+      if (!trigger) return;
+      const form = trigger.closest("form");
+      if (!form) return;
+      event.preventDefault();
+      pendingForm = form;
+      lastTrigger = trigger;
+      modalTitle.textContent = trigger.getAttribute("data-confirm-title") || "Confirm action";
+      modalDesc.textContent = trigger.getAttribute("data-confirm-desc") || "Are you sure?";
+      modalConfirm.textContent = trigger.getAttribute("data-confirm-ok") || "Confirm";
+      modalConfirm.className = "wp-sr-btn " + (trigger.getAttribute("data-confirm-style") || "wp-sr-btn--primary");
+      modal.hidden = false;
+      modalCancel.focus();
+    });
+
+    modalConfirm.addEventListener("click", () => {
+      if (pendingForm) {
+        const form = pendingForm;
+        pendingForm = null;
+        modal.hidden = true;
+        form.submit();
+      }
+    });
+
+    modalCancel.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+  }
+
+  // 4. Custom styled dropdowns (synced with hidden <select> for WP Settings API)
+  const closeAllDropdowns = (except) => {
+    document.querySelectorAll(".wp-sr-dropdown.is-open").forEach((dd) => {
+      if (dd === except) return;
+      dd.classList.remove("is-open");
+      const trig = dd.querySelector(".wp-sr-dropdown__trigger");
+      const menu = dd.querySelector(".wp-sr-dropdown__menu");
+      if (trig) trig.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+    });
   };
 
-  const latToCyr = [
-    ["DŽ","Џ"],["Dž","Џ"],["dž","џ"],["LJ","Љ"],["Lj","Љ"],["lj","љ"],["NJ","Њ"],["Nj","Њ"],["nj","њ"],
-    ["Đ","Ђ"],["đ","ђ"],["Ž","Ж"],["ž","ж"],["Č","Ч"],["č","č"],["Ć","Ћ"],["ć","ћ"],["Š","Ш"],["š","š"],
-    ["A","А"],["B","Б"],["V","В"],["G","Г"],["D","Д"],["E","Е"],["Z","З"],["I","И"],["J","Ј"],["K","К"],["L","Л"],["M","М"],["N","Н"],["O","О"],["P","П"],["R","Р"],["S","С"],["T","Т"],["U","У"],["F","Ф"],["H","Х"],["C","Ц"],
-    ["a","а"],["b","б"],["v","в"],["g","г"],["d","д"],["e","е"],["z","з"],["i","и"],["j","ј"],["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],["r","р"],["s","с"],["t","т"],["u","у"],["f","ф"],["h","х"],["c","ц"]
-  ];
-  latToCyr[7] = ["č", "ч"];
+  document.addEventListener("click", (event) => {
+    const trig = event.target.closest(".wp-sr-dropdown__trigger");
+    if (trig) {
+      const dd = trig.closest(".wp-sr-dropdown");
+      const menu = dd && dd.querySelector(".wp-sr-dropdown__menu");
+      const isOpen = dd.classList.contains("is-open");
+      closeAllDropdowns(dd);
+      if (menu) {
+        dd.classList.toggle("is-open", !isOpen);
+        trig.setAttribute("aria-expanded", String(!isOpen));
+        menu.hidden = isOpen;
+      }
+      return;
+    }
 
-  function toLat(s) {
-    return s.replace(/./g, (ch) => cyrToLat[ch] || ch);
+    const opt = event.target.closest(".wp-sr-dropdown__option");
+    if (opt) {
+      const dd = opt.closest(".wp-sr-dropdown");
+      const targetId = dd && dd.getAttribute("data-target");
+      const select = targetId && document.getElementById(targetId);
+      const val = opt.getAttribute("data-value") || "";
+      if (select) {
+        select.value = val;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      const label = dd.querySelector(".wp-sr-dropdown__label");
+      if (label) label.textContent = opt.getAttribute("data-label") || opt.textContent.trim();
+      dd.querySelectorAll(".wp-sr-dropdown__option").forEach((btn) => {
+        const selected = btn === opt;
+        btn.classList.toggle("is-selected", selected);
+        btn.setAttribute("aria-selected", String(selected));
+      });
+      closeAllDropdowns();
+      return;
+    }
+
+    if (!event.target.closest(".wp-sr-dropdown")) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAllDropdowns();
+  });
+
+  // 5. Clean single-button JSON import
+  const importBtn = document.getElementById("wpSrImportBtn");
+  const importFile = document.getElementById("wpSrImportFile");
+  const importForm = document.getElementById("wpSrImportForm");
+  if (importBtn && importFile && importForm) {
+    importBtn.addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", () => {
+      if (importFile.files && importFile.files.length) {
+        importForm.submit();
+      }
+    });
   }
-
-  function toCir(s) {
-    let out = s;
-    for (const [k, v] of latToCyr) out = out.split(k).join(v);
-    return out;
-  }
-
-  function toSlug(s, dj) {
-    const lat = toLat(s).replace(/[Đđ]/g, dj ? "dj" : "d").replace(/[Žž]/g, "z").replace(/[ČčĆć]/g, "c").replace(/[Šš]/g, "s");
-    return "/" + lat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  }
-
-  function update() {
-    const val = input.value || "";
-    const dj = djToggle ? djToggle.checked : true;
-    slugOut.textContent = toSlug(val, dj) || "/";
-    latOut.textContent = toLat(val) || "—";
-    cirOut.textContent = toCir(val) || "—";
-  }
-
-  input.addEventListener("input", update);
-  if (djToggle) djToggle.addEventListener("change", update);
-  update();
 })();

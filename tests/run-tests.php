@@ -26,6 +26,7 @@ assert_same( 'Ђорђе и Љубица у Чачку', Transliterator::latin_t
 assert_same( 'ЉУБАВ И ЊИВА И ЏАК', Transliterator::latin_to_cyrillic( 'LJUBAV I NJIVA I DŽAK' ), 'latin_to_cyrillic all-caps digraphs' );
 assert_same( 'djordje-i-cacak-2026', Transliterator::to_seo_slug( 'Ђорђе и Чачак 2026!' ), 'to_seo_slug with dj' );
 assert_same( 'dorde-i-cacak', Transliterator::to_seo_slug( 'Đorđe i Čačak', false ), 'to_seo_slug with d' );
+assert_same( 'djordje_i_cacak', Transliterator::to_seo_slug( 'Đorđe i Čačak', true, '_' ), 'to_seo_slug with underscore separator' );
 assert_same(
 	'<p class="lead">Ђорђе &amp; Марко</p><code>console.log("Đorđe")</code>',
 	Transliterator::transliterate_html( '<p class="lead">Đorđe &amp; Marko</p><code>console.log("Đorđe")</code>', 'cir' ),
