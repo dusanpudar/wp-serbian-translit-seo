@@ -7,7 +7,7 @@
 
 namespace WpSerbianTranslitSeo;
 
-if ( ! defined( 'ABSPATH' ) && ! defined( 'WP_SERBIAN_TRANSLIT_TESTS' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 

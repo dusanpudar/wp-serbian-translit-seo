@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 
-define( 'WP_SERBIAN_TRANSLIT_TESTS', true );
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/../' );
+}
 require_once __DIR__ . '/../includes/class-transliterator.php';
 
 use WpSerbianTranslitSeo\Transliterator;

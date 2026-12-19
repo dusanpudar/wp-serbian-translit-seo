@@ -366,9 +366,10 @@ class Admin_Settings {
 		$err    = isset( $_FILES['import_file']['error'] ) ? (int) $_FILES['import_file']['error'] : UPLOAD_ERR_NO_FILE;
 		$size   = isset( $_FILES['import_file']['size'] ) ? (int) $_FILES['import_file']['size'] : 0;
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( UPLOAD_ERR_OK === $err && $size > 0 && $size <= 65536 && isset( $_FILES['import_file']['tmp_name'] ) && is_uploaded_file( $_FILES['import_file']['tmp_name'] ) ) {
+		$tmp_name = isset( $_FILES['import_file']['tmp_name'] ) ? (string) $_FILES['import_file']['tmp_name'] : '';
+		if ( UPLOAD_ERR_OK === $err && $size > 0 && $size <= 65536 && '' !== $tmp_name && is_uploaded_file( $tmp_name ) ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			$raw  = (string) file_get_contents( $_FILES['import_file']['tmp_name'] );
+			$raw  = (string) file_get_contents( $tmp_name );
 			$data = json_decode( $raw, true );
 			if ( JSON_ERROR_NONE === json_last_error() && is_array( $data ) && isset( $data['settings'] ) && is_array( $data['settings'] ) ) {
 				$clean = self::sanitize_settings( array_merge( $data['settings'], array( '_tab' => 'all' ) ) );
@@ -544,7 +545,12 @@ class Admin_Settings {
 			<h1 class="screen-reader-text"><?php esc_html_e( 'WP Serbian Translit & SEO', 'wp-serbian-translit-seo' ); ?></h1>
 
 			<?php if ( null !== $bulk_updated ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php printf( esc_html__( 'Bulk regeneration complete. Updated %d post/page slug(s).', 'wp-serbian-translit-seo' ), (int) $bulk_updated ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p>
+					<?php
+					/* translators: %d: number of updated post slugs */
+					printf( esc_html__( 'Bulk regeneration complete. Updated %d post/page slug(s).', 'wp-serbian-translit-seo' ), (int) $bulk_updated );
+					?>
+				</p></div>
 			<?php endif; ?>
 			<?php if ( 'import_ok' === $import_status ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings imported successfully.', 'wp-serbian-translit-seo' ); ?></p></div>
@@ -752,7 +758,7 @@ class Admin_Settings {
 			self::render_toggle_row(
 				'transliterate_media',
 				__( 'Transliterate Uploaded Media Filenames', 'wp-serbian-translit-seo' ),
-				__( 'Convert Serbian characters in uploaded image and document filenames to ASCII (prevents %xx encoded URLs).', 'wp-serbian-translit-seo' ),
+				__( 'Convert Serbian characters in uploaded image and document filenames to ASCII (prevents percent-encoded URLs).', 'wp-serbian-translit-seo' ),
 				$settings
 			);
 			self::render_toggle_row(
