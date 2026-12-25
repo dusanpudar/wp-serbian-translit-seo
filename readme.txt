@@ -33,7 +33,9 @@ Yes. Go to **Settings -> CyrilLat SEO** and click **Regenerate All Slugs**.
 
 == Screenshots ==
 
-1. Five-tab Settings dashboard with live PHP transliteration preview, SEO URL rules, slug scanner, and bulk tools.
+1. Transliteration & Live PHP Preview tab with instant Cyrillic <-> Latin and ASCII SEO slug testing.
+2. SEO & URLs settings with Serbian digraph rules (đ -> dj / đ -> d) and one-click Bulk Slug Regenerator.
+3. Frontend Cyrillic <-> Latin script switcher ([cyrlat_script_toggle] shortcode and floating Lat / Ћир pill).
 
 == Changelog ==
 

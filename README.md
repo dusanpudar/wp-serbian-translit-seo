@@ -50,6 +50,8 @@ It avoids heavy DOM parsing dependencies by running a single-pass, tag-aware PHP
 ## Previews
 
 <div align="center">
+  <img src=".wordpress-org/banner-1544x500.png" width="900" alt="CyrilLat SEO WordPress.org banner">
+  <br><br>
   <img src=".github/assets/preview.jpg" width="900" alt="CyrilLat SEO plugin preview showing Cyrillic to Latin toggle and SEO slug conversion">
 </div>
 
