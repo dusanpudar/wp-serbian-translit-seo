@@ -1,10 +1,10 @@
-=== SerbTranslit SEO ===
+=== CyrilLat SEO ===
 Contributors: dusanpudar
 Tags: serbian, cyrillic, latin, transliteration, seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -12,16 +12,16 @@ Serbian Cyrillic to Latin script switcher and automatic ASCII SEO URL slug trans
 
 == Description ==
 
-SerbTranslit SEO provides two essential features for Serbian-language WordPress sites:
+CyrilLat SEO provides two essential features for Serbian-language WordPress sites:
 
 1. **Automatic ASCII SEO Slugs:** Converts Cyrillic and Latin Serbian diacritics (`đ -> dj`, `č/ć -> c`, `ž -> z`, `š -> s`) when creating or updating posts, pages, taxonomies, and media filenames.
-2. **Frontend Cyrillic <-> Latin Switcher:** Lets visitors toggle site content between Latin and Cyrillic via the `[sr_script_toggle]` shortcode or an optional floating pill, while leaving HTML attributes, entities, `<code>`, `<pre>`, `<script>`, and `<style>` blocks untouched.
+2. **Frontend Cyrillic <-> Latin Switcher:** Lets visitors toggle site content between Latin and Cyrillic via the `[cyrlat_script_toggle]` shortcode or an optional floating pill, while leaving HTML attributes, entities, `<code>`, `<pre>`, `<script>`, and `<style>` blocks untouched.
 
 == Installation ==
 
-1. Upload the `wp-serbian-translit-seo` folder to `/wp-content/plugins/`.
+1. Upload the `cyrillat-seo` folder to `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Configure defaults under **Settings -> Serbian Translit**.
+3. Configure defaults under **Settings -> CyrilLat SEO**.
 
 == Frequently Asked Questions ==
 
@@ -29,7 +29,7 @@ SerbTranslit SEO provides two essential features for Serbian-language WordPress 
 No. The HTML-aware transliterator skips tags, attributes, HTML entities, and protected tags (`script`, `style`, `code`, `pre`, `textarea`, `noscript`, `svg`).
 
 = Can I clean up slugs on existing posts? =
-Yes. Go to **Settings -> Serbian Translit** and click **Regenerate All Slugs**.
+Yes. Go to **Settings -> CyrilLat SEO** and click **Regenerate All Slugs**.
 
 == Screenshots ==
 
@@ -37,8 +37,8 @@ Yes. Go to **Settings -> Serbian Translit** and click **Regenerate All Slugs**.
 
 == Changelog ==
 
-= 1.0.1 =
-* Renamed plugin to SerbTranslit SEO and updated Tested up to WordPress 7.2.
+= 1.0.2 =
+* Renamed plugin to CyrilLat SEO and updated Tested up to WordPress 7.2.
 * Added 5-tab Settings dashboard with live PHP AJAX preview, slug scanner, JSON export/import, and hardened upload validation.
 
 = 1.0.0 =

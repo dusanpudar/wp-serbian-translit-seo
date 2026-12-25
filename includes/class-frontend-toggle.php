@@ -2,10 +2,10 @@
 /**
  * Frontend Cyrillic <-> Latin script switcher, shortcode, and floating widget.
  *
- * @package WP_Serbian_Translit_SEO
+ * @package CyrilLat_SEO
  */
 
-namespace WpSerbianTranslitSeo;
+namespace CyrilLatSeo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Frontend_Toggle {
 
-	public const COOKIE_NAME = 'wp_sr_script';
+	public const COOKIE_NAME = 'cyrlat_script';
 	public const QUERY_ARG   = 'pismo';
 
 	/**
@@ -27,7 +27,7 @@ class Frontend_Toggle {
 	 * Register frontend hooks and shortcode.
 	 */
 	public static function init(): void {
-		add_shortcode( 'sr_script_toggle', array( __CLASS__, 'render_shortcode' ) );
+		add_shortcode( 'cyrlat_script_toggle', array( __CLASS__, 'render_shortcode' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'render_floating_toggle' ) );
 
@@ -99,7 +99,7 @@ class Frontend_Toggle {
 		if ( empty( $settings['transliterate_titles'] ) ) {
 			return $text;
 		}
-		return Transliterator::convert( $text, self::get_active_script() );
+		return wp_kses_post( Transliterator::convert( $text, self::get_active_script() ) );
 	}
 
 	/**
@@ -132,7 +132,7 @@ class Frontend_Toggle {
 		}
 		$script = self::get_active_script();
 		foreach ( $parts as $key => $val ) {
-			$parts[ $key ] = Transliterator::convert( (string) $val, $script );
+			$parts[ $key ] = esc_html( Transliterator::convert( (string) $val, $script ) );
 		}
 		return $parts;
 	}
@@ -146,22 +146,22 @@ class Frontend_Toggle {
 		}
 
 		wp_enqueue_style(
-			'wp-sr-translit-toggle',
-			WP_SR_TRANSLIT_URL . 'assets/css/toggle.css',
+			'cyrlat-toggle',
+			CYRLAT_URL . 'assets/css/toggle.css',
 			array(),
-			WP_SR_TRANSLIT_VERSION
+			CYRLAT_VERSION
 		);
 
 		wp_enqueue_script(
-			'wp-sr-translit-toggle',
-			WP_SR_TRANSLIT_URL . 'assets/js/toggle.js',
+			'cyrlat-toggle',
+			CYRLAT_URL . 'assets/js/toggle.js',
 			array(),
-			WP_SR_TRANSLIT_VERSION,
+			CYRLAT_VERSION,
 			true
 		);
 
 		wp_localize_script(
-			'wp-sr-translit-toggle',
+			'cyrlat-toggle',
 			'wpSrTranslitConfig',
 			array(
 				'cookieName' => self::COOKIE_NAME,
@@ -172,7 +172,7 @@ class Frontend_Toggle {
 	}
 
 	/**
-	 * Render [sr_script_toggle] shortcode.
+	 * Render [cyrlat_script_toggle] shortcode.
 	 *
 	 * @param array<string, string>|string $atts Shortcode attributes (WP passes '' when empty).
 	 */
@@ -188,7 +188,7 @@ class Frontend_Toggle {
 				'class'     => '',
 			),
 			is_array( $atts ) ? $atts : array(),
-			'sr_script_toggle'
+			'cyrlat_script_toggle'
 		);
 
 		return self::build_toggle_markup(
@@ -223,7 +223,7 @@ class Frontend_Toggle {
 
 		ob_start();
 		?>
-		<nav class="<?php echo esc_attr( $classes ); ?>" aria-label="<?php esc_attr_e( 'Script switcher', 'wp-serbian-translit-seo' ); ?>">
+		<nav class="<?php echo esc_attr( $classes ); ?>" aria-label="<?php esc_attr_e( 'Script switcher', 'cyrillat-seo' ); ?>">
 			<a href="<?php echo esc_url( $lat_url ); ?>"
 			   class="wp-sr-toggle__btn<?php echo 'lat' === $active ? ' is-active' : ''; ?>"
 			   data-sr-script="lat"

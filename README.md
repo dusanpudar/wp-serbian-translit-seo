@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src=".github/assets/logo.jpg" width="72" height="72" alt="WP Serbian Translit &amp; SEO logo">
+<img src=".github/assets/logo.jpg" width="72" height="72" alt="CyrilLat SEO logo">
 
-# SerbTranslit SEO
+# CyrilLat SEO
 
 **Serbian Cyrillic ↔ Latin script switcher and automatic ASCII SEO slug transliteration for WordPress.**
 
@@ -29,16 +29,16 @@
 
 ## Overview
 
-`wp-serbian-translit-seo` is a lightweight WordPress plugin for Serbian-language websites that need clean ASCII permalinks (`đ → dj`, `č/ć → c`, `ž → z`, `š → s`) alongside an accessible Cyrillic ↔ Latin script toggle for visitors.
+`cyrillat-seo` is a lightweight WordPress plugin for Serbian-language websites that need clean ASCII permalinks (`đ → dj`, `č/ć → c`, `ž → z`, `š → s`) alongside an accessible Cyrillic ↔ Latin script toggle for visitors.
 
 It avoids heavy DOM parsing dependencies by running a single-pass, tag-aware PHP transliterator that leaves HTML attributes, entities, `<script>`, `<style>`, `<code>`, and `<pre>` blocks untouched.
 
 ## Features
 
 - **Automatic SEO URL slugs:** Hooks into `sanitize_title` and `sanitize_file_name` to convert Cyrillic and Latin diacritics into clean ASCII slugs (`Đorđe i Čačak` → `djordje-i-cacak`), with configurable `đ → dj` or `đ → d`.
-- **Frontend Cyrillic ↔ Latin toggle:** Provides the `[sr_script_toggle]` shortcode and an optional floating `Lat / Ћир` switcher backed by a `?pismo=lat|cir` query parameter and persistent cookie.
+- **Frontend Cyrillic ↔ Latin toggle:** Provides the `[cyrlat_script_toggle]` shortcode and an optional floating `Lat / Ћир` switcher backed by a `?pismo=lat|cir` query parameter and persistent cookie.
 - **HTML-safe transliteration:** Preserves attributes, HTML entities, `<script>`, `<style>`, `<code>`, `<pre>`, `<textarea>`, and `<svg>` elements.
-- **WP Admin settings & bulk tool:** Includes a `Settings → Serbian Translit` screen protected by `manage_options` capability checks and WordPress nonces, plus one-click bulk slug regeneration for existing posts and pages.
+- **WP Admin settings & bulk tool:** Includes a `Settings → CyrilLat SEO` screen protected by `manage_options` capability checks and WordPress nonces, plus one-click bulk slug regeneration for existing posts and pages.
 - **Zero external runtime dependencies:** Built purely with WordPress Core APIs, PHP 8.1+, and minimal vanilla CSS/JS.
 
 ## Tech Stack
@@ -50,7 +50,7 @@ It avoids heavy DOM parsing dependencies by running a single-pass, tag-aware PHP
 ## Previews
 
 <div align="center">
-  <img src=".github/assets/preview.jpg" width="900" alt="WP Serbian Translit & SEO plugin preview showing Cyrillic to Latin toggle and SEO slug conversion">
+  <img src=".github/assets/preview.jpg" width="900" alt="CyrilLat SEO plugin preview showing Cyrillic to Latin toggle and SEO slug conversion">
 </div>
 
 ## Getting Started
@@ -64,7 +64,7 @@ It avoids heavy DOM parsing dependencies by running a single-pass, tag-aware PHP
 
 #### Option A: Upload ZIP in WordPress Admin (Recommended)
 
-1. Download `wp-serbian-translit-seo.zip` from the [Latest Release](https://github.com/dusanpudar/wp-serbian-translit-seo/releases/latest).
+1. Download `cyrillat-seo.zip` from the [Latest Release](https://github.com/dusanpudar/wp-serbian-translit-seo/releases/latest).
 2. In WordPress Admin, go to **Plugins → Add New → Upload Plugin**, select the `.zip`, and click **Install Now → Activate**.
 
 #### Option B: Git Clone
@@ -72,16 +72,16 @@ It avoids heavy DOM parsing dependencies by running a single-pass, tag-aware PHP
 1. Clone or copy this repository into your WordPress plugins directory:
 
 ```bash
-git clone https://github.com/dusanpudar/wp-serbian-translit-seo.git wp-content/plugins/wp-serbian-translit-seo
+git clone https://github.com/dusanpudar/wp-serbian-translit-seo.git wp-content/plugins/cyrillat-seo
 ```
 
-2. Activate **WP Serbian Translit & SEO** in **Plugins → Installed Plugins** (or via WP-CLI):
+2. Activate **CyrilLat SEO** in **Plugins → Installed Plugins** (or via WP-CLI):
 
 ```bash
-wp plugin activate wp-serbian-translit-seo
+wp plugin activate cyrillat-seo
 ```
 
-3. Configure defaults under **Settings → Serbian Translit**, and optionally place `[sr_script_toggle]` in a post, page, or block template.
+3. Configure defaults under **Settings → CyrilLat SEO**, and optionally place `[cyrlat_script_toggle]` in a post, page, or block template.
 
 ### Running Tests
 
@@ -92,7 +92,7 @@ php tests/run-tests.php
 ## Project Structure
 
 ```text
-wp-serbian-translit-seo/
+cyrillat-seo/
 ├── assets/
 │   ├── css/
 │   │   ├── admin.css               Settings page layout
@@ -109,7 +109,7 @@ wp-serbian-translit-seo/
 ├── .github/workflows/ci.yml        PHP lint & unit tests across PHP 8.1–8.3
 ├── LICENSE
 ├── uninstall.php
-└── wp-serbian-translit-seo.php
+└── cyrillat-seo.php
 ```
 
 ## License & Credits

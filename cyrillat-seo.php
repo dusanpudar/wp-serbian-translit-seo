@@ -1,33 +1,33 @@
 <?php
 /**
- * Plugin Name:       SerbTranslit SEO
+ * Plugin Name:       CyrilLat SEO
  * Plugin URI:        https://github.com/dusanpudar/wp-serbian-translit-seo
  * Description:       Serbian Cyrillic <-> Latin frontend switcher and automatic ASCII SEO slug transliteration (đ -> dj).
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            Dušan Pudar
  * Author URI:        https://pudar.me
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
- * Text Domain:       wp-serbian-translit-seo
+ * Text Domain:       cyrillat-seo
  */
 
-namespace WpSerbianTranslitSeo;
+namespace CyrilLatSeo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WP_SR_TRANSLIT_VERSION', '1.0.1' );
-define( 'WP_SR_TRANSLIT_FILE', __FILE__ );
-define( 'WP_SR_TRANSLIT_PATH', plugin_dir_path( __FILE__ ) );
-define( 'WP_SR_TRANSLIT_URL', plugin_dir_url( __FILE__ ) );
+define( 'CYRLAT_VERSION', '1.0.2' );
+define( 'CYRLAT_FILE', __FILE__ );
+define( 'CYRLAT_PATH', plugin_dir_path( __FILE__ ) );
+define( 'CYRLAT_URL', plugin_dir_url( __FILE__ ) );
 
-require_once WP_SR_TRANSLIT_PATH . 'includes/class-transliterator.php';
-require_once WP_SR_TRANSLIT_PATH . 'includes/class-admin-settings.php';
-require_once WP_SR_TRANSLIT_PATH . 'includes/class-slug-handler.php';
-require_once WP_SR_TRANSLIT_PATH . 'includes/class-frontend-toggle.php';
+require_once CYRLAT_PATH . 'includes/class-transliterator.php';
+require_once CYRLAT_PATH . 'includes/class-admin-settings.php';
+require_once CYRLAT_PATH . 'includes/class-slug-handler.php';
+require_once CYRLAT_PATH . 'includes/class-frontend-toggle.php';
 
 /**
  * Seed default options on activation.

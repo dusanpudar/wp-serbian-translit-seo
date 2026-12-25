@@ -1,13 +1,13 @@
 (() => {
   "use strict";
-  const cfg = window.wpSrAdminConfig || {};
+  const cfg = window.cyrlatAdminConfig || {};
 
   // 1. Live PHP AJAX Transliteration Preview
-  const previewInput = document.getElementById("wpSrPreviewInput");
-  const previewBtn = document.getElementById("wpSrPreviewBtn");
-  const outLat = document.getElementById("wpSrPreviewLat");
-  const outCir = document.getElementById("wpSrPreviewCir");
-  const outSlug = document.getElementById("wpSrPreviewSlug");
+  const previewInput = document.getElementById("cyrlatPreviewInput");
+  const previewBtn = document.getElementById("cyrlatPreviewBtn");
+  const outLat = document.getElementById("cyrlatPreviewLat");
+  const outCir = document.getElementById("cyrlatPreviewCir");
+  const outSlug = document.getElementById("cyrlatPreviewSlug");
 
   if (previewInput && outLat && outCir && outSlug && cfg.ajaxUrl) {
     let timer = 0;
@@ -15,7 +15,7 @@
       if (previewBtn) previewBtn.disabled = true;
       try {
         const body = new URLSearchParams({
-          action: "wp_sr_preview",
+          action: "cyrlat_preview",
           nonce: cfg.previewNonce || "",
           text: previewInput.value || "",
         });
@@ -46,8 +46,8 @@
   }
 
   // 2. Tools: Check Existing Slugs via AJAX
-  const checkBtn = document.getElementById("wpSrCheckSlugsBtn");
-  const checkOut = document.getElementById("wpSrCheckSlugsResult");
+  const checkBtn = document.getElementById("cyrlatCheckSlugsBtn");
+  const checkOut = document.getElementById("cyrlatCheckSlugsResult");
 
   if (checkBtn && checkOut && cfg.ajaxUrl) {
     checkBtn.addEventListener("click", async () => {
@@ -56,7 +56,7 @@
       checkBtn.textContent = cfg.checkingLabel || "Checking...";
       try {
         const body = new URLSearchParams({
-          action: "wp_sr_check_slugs",
+          action: "cyrlat_check_slugs",
           nonce: cfg.checkNonce || "",
         });
         const res = await fetch(cfg.ajaxUrl, {

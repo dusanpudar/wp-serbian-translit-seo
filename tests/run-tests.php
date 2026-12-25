@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 require_once __DIR__ . '/../includes/class-transliterator.php';
 
-use WpSerbianTranslitSeo\Transliterator;
+use CyrilLatSeo\Transliterator;
 
 $passed = 0;
 $failed = 0;

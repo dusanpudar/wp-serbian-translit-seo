@@ -2,10 +2,10 @@
 /**
  * Core Serbian Cyrillic <-> Latin transliteration and SEO slug engine.
  *
- * @package WP_Serbian_Translit_SEO
+ * @package CyrilLat_SEO
  */
 
-namespace WpSerbianTranslitSeo;
+namespace CyrilLatSeo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

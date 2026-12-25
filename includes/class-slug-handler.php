@@ -2,10 +2,10 @@
 /**
  * Automatic Serbian SEO slug & media filename transliteration hooks.
  *
- * @package WP_Serbian_Translit_SEO
+ * @package CyrilLat_SEO
  */
 
-namespace WpSerbianTranslitSeo;
+namespace CyrilLatSeo;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,13 +34,12 @@ class Slug_Handler {
 			return $title;
 		}
 
-		if ( 'query' === $context ) {
+		if ( 'save' !== $context ) {
 			return $title;
 		}
 
 		$source = '' !== $raw_title ? $raw_title : $title;
-		// Preserve non-save identifiers (e.g. CSS classes or internal keys with underscores) unless they contain Serbian letters.
-		if ( 'save' !== $context && ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $source ) ) {
+		if ( ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $source ) ) {
 			return $title;
 		}
 
@@ -52,7 +51,7 @@ class Slug_Handler {
 	}
 
 	/**
-	 * Transliterate uploaded media filenames to clean ASCII.
+	 * Transliterate uploaded media filenames containing Serbian characters to clean ASCII.
 	 */
 	public static function filter_sanitize_file_name( string $filename ): string {
 		$settings = Admin_Settings::get_settings();
@@ -60,8 +59,17 @@ class Slug_Handler {
 			return $filename;
 		}
 
+		// Restrict to upload requests and filenames containing Serbian characters.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! doing_action( 'wp_handle_upload_prefilter' ) && empty( $_FILES ) ) {
+			return $filename;
+		}
+
 		$info = pathinfo( $filename );
 		$name = $info['filename'] ?? $filename;
+		if ( ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $name ) ) {
+			return $filename;
+		}
 		$ext  = isset( $info['extension'] ) && '' !== $info['extension'] ? '.' . strtolower( $info['extension'] ) : '';
 
 		$dj_as_dj = ! empty( $settings['dj_as_dj'] );
