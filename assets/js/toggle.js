@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const cfg = window.wpSrTranslitConfig || { cookieName: "cyrlat_script" };
+  const cfg = window.cyrlatToggleConfig || { cookieName: "cyrlat_script" };
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest("[data-sr-script]");

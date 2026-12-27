@@ -162,7 +162,7 @@ class Frontend_Toggle {
 
 		wp_localize_script(
 			'cyrlat-toggle',
-			'wpSrTranslitConfig',
+			'cyrlatToggleConfig',
 			array(
 				'cookieName' => self::COOKIE_NAME,
 				'queryArg'   => self::QUERY_ARG,

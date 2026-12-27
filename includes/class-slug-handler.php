@@ -1,6 +1,6 @@
 <?php
 /**
- * Automatic Serbian SEO slug & media filename transliteration hooks.
+ * Targeted Serbian SEO slug & media filename transliteration hooks.
  *
  * @package CyrilLat_SEO
  */
@@ -14,40 +14,73 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Slug_Handler {
 
 	/**
-	 * Register WordPress hooks.
+	 * Register targeted WordPress hooks (avoids global sanitize_title side effects).
 	 */
 	public static function init(): void {
-		add_filter( 'sanitize_title', array( __CLASS__, 'filter_sanitize_title' ), 9, 3 );
+		add_filter( 'wp_insert_post_data', array( __CLASS__, 'filter_post_data_slug' ), 9, 2 );
+		add_filter( 'pre_term_slug', array( __CLASS__, 'filter_term_slug' ), 9, 2 );
 		add_filter( 'sanitize_file_name', array( __CLASS__, 'filter_sanitize_file_name' ), 9 );
 	}
 
 	/**
-	 * Transliterate Serbian Cyrillic and Latin diacritics when WordPress generates slugs.
+	 * Transliterate post/page/CPT slugs when saving posts, without affecting user nicenames or unrelated plugins.
 	 *
-	 * @param string $title     Sanitized title.
-	 * @param string $raw_title Raw title before sanitization.
-	 * @param string $context   Sanitization context ('save', 'query', 'display').
+	 * @param array $data    Slashed post data array.
+	 * @param array $postarr Unsanitized post data array.
+	 * @return array
 	 */
-	public static function filter_sanitize_title( string $title, string $raw_title = '', string $context = 'display' ): string {
+	public static function filter_post_data_slug( array $data, array $postarr ): array {
 		$settings = Admin_Settings::get_settings();
 		if ( empty( $settings['enable_seo_slugs'] ) ) {
-			return $title;
+			return $data;
 		}
 
-		if ( 'save' !== $context ) {
-			return $title;
+		if ( isset( $data['post_status'] ) && 'auto-draft' === $data['post_status'] ) {
+			return $data;
 		}
 
-		$source = '' !== $raw_title ? $raw_title : $title;
-		if ( ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $source ) ) {
-			return $title;
+		$raw_name  = wp_unslash( (string) ( $data['post_name'] ?? '' ) );
+		$raw_title = wp_unslash( (string) ( $data['post_title'] ?? '' ) );
+		$source    = '' !== $raw_name ? rawurldecode( $raw_name ) : $raw_title;
+
+		if ( '' === $source || ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $source ) ) {
+			return $data;
 		}
 
 		$dj_as_dj = ! empty( $settings['dj_as_dj'] );
 		$sep      = ( '_' === ( $settings['slug_separator'] ?? '-' ) ) ? '_' : '-';
 		$slug     = Transliterator::to_seo_slug( wp_strip_all_tags( $source ), $dj_as_dj, $sep );
 
-		return '' !== $slug ? $slug : $title;
+		if ( '' !== $slug ) {
+			$data['post_name'] = wp_slash( $slug );
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Transliterate taxonomy term slugs (categories, tags, custom taxonomies) before saving.
+	 *
+	 * @param string $slug     Requested or auto-generated term slug.
+	 * @param string $taxonomy Taxonomy name.
+	 * @return string
+	 */
+	public static function filter_term_slug( string $slug, string $taxonomy = '' ): string {
+		$settings = Admin_Settings::get_settings();
+		if ( empty( $settings['enable_seo_slugs'] ) ) {
+			return $slug;
+		}
+
+		$decoded = rawurldecode( $slug );
+		if ( '' === $decoded || ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $decoded ) ) {
+			return $slug;
+		}
+
+		$dj_as_dj = ! empty( $settings['dj_as_dj'] );
+		$sep      = ( '_' === ( $settings['slug_separator'] ?? '-' ) ) ? '_' : '-';
+		$clean    = Transliterator::to_seo_slug( $decoded, $dj_as_dj, $sep );
+
+		return '' !== $clean ? $clean : $slug;
 	}
 
 	/**
@@ -70,7 +103,7 @@ class Slug_Handler {
 		if ( ! preg_match( '/[А-Яа-яЂђЈјЉљЊњЋћЏџČčĆćĐđŠšŽž]/u', $name ) ) {
 			return $filename;
 		}
-		$ext  = isset( $info['extension'] ) && '' !== $info['extension'] ? '.' . strtolower( $info['extension'] ) : '';
+		$ext = isset( $info['extension'] ) && '' !== $info['extension'] ? '.' . strtolower( $info['extension'] ) : '';
 
 		$dj_as_dj = ! empty( $settings['dj_as_dj'] );
 		$sep      = ( '_' === ( $settings['slug_separator'] ?? '-' ) ) ? '_' : '-';
