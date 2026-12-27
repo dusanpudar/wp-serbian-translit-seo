@@ -4,7 +4,7 @@ Tags: serbian, cyrillic, latin, transliteration, seo
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,10 @@ Yes. Go to **Settings -> CyrilLat SEO** and click **Regenerate All Slugs**.
 3. Frontend Cyrillic <-> Latin script switcher ([cyrlat_script_toggle] shortcode and floating Lat / Ћир pill).
 
 == Changelog ==
+
+= 1.0.3 =
+* Replaced global `sanitize_title` filter with targeted `wp_insert_post_data` and `pre_term_slug` hooks.
+* Renamed frontend localized JS object to `cyrlatToggleConfig`.
 
 = 1.0.2 =
 * Renamed plugin to CyrilLat SEO and updated Tested up to WordPress 7.2.

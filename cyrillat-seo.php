@@ -3,7 +3,7 @@
  * Plugin Name:       CyrilLat SEO
  * Plugin URI:        https://github.com/dusanpudar/wp-serbian-translit-seo
  * Description:       Serbian Cyrillic and Latin frontend switcher and automatic ASCII SEO slug transliteration (đ to dj).
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            Dušan Pudar
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CYRLAT_VERSION', '1.0.2' );
+define( 'CYRLAT_VERSION', '1.0.3' );
 define( 'CYRLAT_FILE', __FILE__ );
 define( 'CYRLAT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CYRLAT_URL', plugin_dir_url( __FILE__ ) );
