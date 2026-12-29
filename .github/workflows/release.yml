@@ -22,14 +22,27 @@ jobs:
 
       - name: Package WordPress plugin zip
         run: |
-          mkdir -p build/wp-serbian-translit-seo
-          cp wp-serbian-translit-seo.php uninstall.php readme.txt LICENSE README.md build/wp-serbian-translit-seo/
-          cp -r includes assets build/wp-serbian-translit-seo/
+          mkdir -p build/cyrillat-seo
+          cp cyrillat-seo.php uninstall.php readme.txt LICENSE README.md build/cyrillat-seo/
+          cp -r includes assets build/cyrillat-seo/
           cd build
-          zip -r ../wp-serbian-translit-seo.zip wp-serbian-translit-seo
+          zip -r ../cyrillat-seo.zip cyrillat-seo
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: wp-serbian-translit-seo.zip
+          files: cyrillat-seo.zip
           generate_release_notes: true
+
+  deploy-wp-org:
+    needs: build-and-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: WordPress.org Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SLUG: cyrillat-seo
+          ASSETS_DIR: .wordpress-org

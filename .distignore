@@ -1,0 +1,9 @@
+.git
+.github
+.gitignore
+.distignore
+.wordpress-org
+brag-output
+tests
+README.md
+*.zip
