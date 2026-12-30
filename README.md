@@ -6,12 +6,13 @@
 
 **Serbian Cyrillic ↔ Latin script switcher and automatic ASCII SEO slug transliteration for WordPress.**
 
+[![WordPress Plugin](https://img.shields.io/wordpress/plugin/v/cyrillat-seo?label=WordPress.org&color=c5f467&labelColor=17191c&style=flat-square)](https://wordpress.org/plugins/cyrillat-seo/)
 [![CI](https://github.com/dusanpudar/wp-serbian-translit-seo/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/dusanpudar/wp-serbian-translit-seo/actions/workflows/ci.yml)
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-c5f467?labelColor=17191c&style=flat-square)
 ![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-f3f4f2?labelColor=17191c&style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-c5f467?labelColor=17191c&style=flat-square)
 
-[Download ZIP (Latest Release)](https://github.com/dusanpudar/wp-serbian-translit-seo/releases/latest) · [Portfolio](https://pudar.me) · [Report Bug](https://github.com/dusanpudar/wp-serbian-translit-seo/issues)
+[WordPress.org Plugin Page](https://wordpress.org/plugins/cyrillat-seo/) · [Download ZIP (Latest Release)](https://github.com/dusanpudar/wp-serbian-translit-seo/releases/latest) · [Portfolio](https://pudar.me) · [Report Bug](https://github.com/dusanpudar/wp-serbian-translit-seo/issues)
 
 </div>
 
