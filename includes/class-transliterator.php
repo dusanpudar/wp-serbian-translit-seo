@@ -65,7 +65,7 @@ class Transliterator {
 		}
 
 		// Promote uppercase digraphs followed/preceded by uppercase Cyrillic letters (e.g. ЉУ -> LJU).
-		$text = (string) preg_replace_callback(
+		$replaced = preg_replace_callback(
 			'/(?:([ЉЊЏ])(?=[А-ЯЂЈЉЊЋЏШЧЖ]))|(?:(?<=[А-ЯЂЈЉЊЋЏШЧЖ])([ЉЊЏ]))/u',
 			static function ( array $m ): string {
 				$ch = $m[1] !== '' ? $m[1] : $m[2];
@@ -78,6 +78,9 @@ class Transliterator {
 			},
 			$text
 		);
+		if ( is_string( $replaced ) ) {
+			$text = $replaced;
+		}
 
 		return strtr( $text, self::CYR_TO_LAT );
 	}
@@ -120,10 +123,15 @@ class Transliterator {
 			return '';
 		}
 
-		$tokens    = preg_split( '/(<[^>]+>)/u', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
-		$skip_set  = array_flip( array_map( 'strtolower', $skip_tags ) );
+		// Match HTML comments and genuine open/close tags so stray `<` comparisons (e.g. `a < b` in JS or text) never swallow closing tags.
+		$tokens = preg_split( '/(<!--[\s\S]*?-->|<\/?[a-zA-Z][a-zA-Z0-9:-]*(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! is_array( $tokens ) ) {
+			return self::convert( $html, $target );
+		}
+
+		$skip_set   = array_flip( array_map( 'strtolower', $skip_tags ) );
 		$skip_depth = 0;
-		$out       = '';
+		$out        = '';
 
 		foreach ( $tokens as $token ) {
 			if ( '' === $token ) {
@@ -131,10 +139,10 @@ class Transliterator {
 			}
 
 			if ( '<' === $token[0] && '>' === substr( $token, -1 ) ) {
-				if ( preg_match( '/^<\s*(\/?)\s*([a-zA-Z0-9:-]+)/', $token, $m ) ) {
-					$tag       = strtolower( $m[2] );
-					$is_close  = '/' === $m[1];
-					$is_self   = (bool) preg_match( '/\/\s*>$/', $token );
+				if ( preg_match( '/^<\s*(\/?)\s*([a-zA-Z][a-zA-Z0-9:-]*)/', $token, $m ) ) {
+					$tag      = strtolower( $m[2] );
+					$is_close = '/' === $m[1];
+					$is_self  = (bool) preg_match( '/\/\s*>$/', $token );
 
 					if ( isset( $skip_set[ $tag ] ) && ! $is_self ) {
 						if ( $is_close ) {
@@ -154,7 +162,12 @@ class Transliterator {
 			}
 
 			// Preserve HTML entities like &nbsp; or &#8211; while transliterating text around them.
-			$parts = preg_split( '/(&[a-zA-Z0-9#]+;)/u', $token, -1, PREG_SPLIT_DELIM_CAPTURE );
+			$parts = preg_split( '/(&[a-zA-Z0-9#]+;)/', $token, -1, PREG_SPLIT_DELIM_CAPTURE );
+			if ( ! is_array( $parts ) ) {
+				$out .= self::convert( $token, $target );
+				continue;
+			}
+
 			foreach ( $parts as $part ) {
 				if ( '' === $part ) {
 					continue;
