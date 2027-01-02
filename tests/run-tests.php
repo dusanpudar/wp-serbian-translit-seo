@@ -34,6 +34,21 @@ assert_same(
 	Transliterator::transliterate_html( '<p class="lead">Đorđe &amp; Marko</p><code>console.log("Đorđe")</code>', 'cir' ),
 	'transliterate_html preserves attributes, entities, and <code>'
 );
+assert_same(
+	'<script>if (a < b) { const x = "Ђорђе"; }</script><p data-expr="a > b">Beograd &nbsp; Niš</p>',
+	Transliterator::transliterate_html( '<script>if (a < b) { const x = "Ђорђе"; }</script><p data-expr="a > b">Београд &nbsp; Ниш</p>', 'lat' ),
+	'transliterate_html keeps skip-tag depth intact across `<` comparisons and quoted `>` attributes'
+);
+assert_same(
+	'<!-- Београд --><p>Cena < 100 i Beograd</p>',
+	Transliterator::transliterate_html( '<!-- Београд --><p>Цена < 100 и Београд</p>', 'lat' ),
+	'transliterate_html preserves HTML comments and transliterates text containing `<` comparison'
+);
+assert_same(
+	'<p>Beograd ' . "\xFF" . '</p>',
+	Transliterator::transliterate_html( '<p>Београд ' . "\xFF" . '</p>', 'lat' ),
+	'transliterate_html preserves tags and valid text on malformed UTF-8'
+);
 assert_same( 'cyr', Transliterator::detect_script( 'Београд' ), 'detect_script cyr' );
 assert_same( 'lat', Transliterator::detect_script( 'Beograd' ), 'detect_script lat' );
 assert_same( 'mixed', Transliterator::detect_script( 'Београд / Belgrade' ), 'detect_script mixed' );
